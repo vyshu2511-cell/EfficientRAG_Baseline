@@ -85,6 +85,34 @@ def main():
         "recall_at_k": sum(recall) / len(recall),
         "mrr": sum(reciprocal_rank) / len(reciprocal_rank),
     }
+    faithfulness_scores = [
+        result["faithfulness_score"]
+        for result in result_data["results"]
+        if isinstance(result.get("faithfulness_score"), (int, float))
+    ]
+    if faithfulness_scores:
+        summary["faithfulness_llm"] = {
+            "questions_scored": len(faithfulness_scores),
+            "average_score": sum(faithfulness_scores) / len(faithfulness_scores),
+        }
+        summary["faithfulness_questions_scored"] = len(faithfulness_scores)
+        summary["average_faithfulness"] = (
+            sum(faithfulness_scores) / len(faithfulness_scores)
+        )
+
+    hhem_scores = [
+        result["faithfulness_hhem"]["overall_score"]
+        for result in result_data["results"]
+        if isinstance(result.get("faithfulness_hhem"), dict)
+        and isinstance(
+            result["faithfulness_hhem"].get("overall_score"), (int, float)
+        )
+    ]
+    if hhem_scores:
+        summary["faithfulness_hhem"] = {
+            "questions_scored": len(hhem_scores),
+            "average_score": sum(hhem_scores) / len(hhem_scores),
+        }
     print(json.dumps(summary, indent=2))
 
 

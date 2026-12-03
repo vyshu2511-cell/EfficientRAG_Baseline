@@ -1,0 +1,46 @@
+python run_direct_r10_prompt_v3.py \                                                               --num-questions 100 \ 
+  --top-k 5 \
+  --embed-batch-size 32 \
+  --workers 2 \
+  --llm-model llama3.2:latest \
+  --num-context 4096 \
+  --num-predict 64
+
+python run_direct_r10_prompt_v3.py \
+  --num-questions 100 \
+  --top-k 10 \
+  --rerank \
+  --candidate-k 50 \
+  --reranker-model cross-encoder/ms-marco-MiniLM-L-6-v2 \
+  --rerank-batch-size 8 \
+  --embed-batch-size 32 \
+  --workers 2 \
+  --llm-model llama3:8b \
+  --num-context 4096 \
+  --num-predict 64
+
+python run_direct_r10_prompt_v3.py \
+  --num-questions 100 \
+  --top-k 5 \
+  --rerank \
+  --candidate-k 10 \
+  --reranker-model cross-encoder/ms-marco-MiniLM-L-6-v2 \
+  --rerank-batch-size 8 \
+  --embed-batch-size 32 \
+  --workers 2 \
+  --llm-model llama3.2:latest \
+  --num-context 4096 \
+  --num-predict 64
+
+python run_direct_r10_prompt_v3.py \
+  --num-questions 100 \
+  --top-k 5 \
+  --rerank \
+  --candidate-k 10 \
+  --reranker-model cross-encoder/ms-marco-MiniLM-L-6-v2 \
+  --rerank-batch-size 8 \
+  --embed-batch-size 32 \
+  --workers 2 \
+  --llm-model llama3:8b \
+  --num-context 4096 \
+  --num-predict 64
