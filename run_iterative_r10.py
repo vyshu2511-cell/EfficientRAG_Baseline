@@ -201,7 +201,7 @@ Return JSON containing exactly the field reformulated_query.
         "additionalProperties": False,
     }
 
-    data = ollama_generate(prompt, schema, num_predict=120)
+    data = ollama_generate(prompt, schema, num_predict=256)
 
     return str(data["reformulated_query"]).strip()
 
@@ -225,7 +225,12 @@ RETRIEVED DOCUMENTS:
 QUESTION:
 {question}
 
-Return the answer in the JSON field named answer.
+Return ONLY valid JSON containing the field "answer".
+The answer must be extremely short.
+For Yes/No questions, return exactly "Yes" or "No".
+For entity questions, return only the entity name.
+Do not provide explanations or reasoning.
+Example: {{"answer": "Yes"}}
 """
     schema = {
         "type": "object",
@@ -233,7 +238,7 @@ Return the answer in the JSON field named answer.
         "required": ["answer"],
         "additionalProperties": False,
     }
-    data = ollama_generate(prompt, schema, num_predict=120)
+    data = ollama_generate(prompt, schema, num_predict=256)
     answer = str(data["answer"])
     if not answer.strip():
         raise RuntimeError("Llama 3 returned an empty answer")
