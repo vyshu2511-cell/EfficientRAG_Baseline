@@ -1,0 +1,6 @@
+numpy>=1.24
+requests>=2.31
+torch>=2.6
+transformers>=4.40,<5
+sentencepiece>=0.2.0
+protobuf>=4.25

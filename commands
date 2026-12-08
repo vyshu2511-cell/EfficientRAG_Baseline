@@ -44,3 +44,27 @@ python run_direct_r10_prompt_v3.py \
   --llm-model llama3:8b \
   --num-context 4096 \
   --num-predict 64
+
+arch -arm64 ./.venv-arm64/bin/python run_integrated_rag.py \
+  --num-questions 2556 \
+  --hop1-k 10 \
+  --hop2-k 15 \
+  --final-k 8 \
+  --reformulator-model microsoft/deberta-v3-base \
+  --llm-model llama3:8b
+
+10,15,8
+  10.25am - 175 questions - 500
+  11.47am - 398 questions
+  12.23am - 466
+  12.55 - 501 questions
+  2 - 624
+  3.28 - 877
+
+10,10,5
+  12.55 - 296 questions
+  2 - 432
+  3.28 - 680
+   
+   1 min - 4 questions
+   20 mins - 100

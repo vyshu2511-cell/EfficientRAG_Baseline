@@ -1,0 +1,1799 @@
+{
+  "questions_evaluated": 100,
+  "exact_match": 0.61,
+  "answer_f1": 0.6335374149659864,
+  "answerable_questions": 91,
+  "unanswerable_questions": 9,
+  "precision_at_k_answerable_only": 0.5123626373626373,
+  "recall_at_k_answerable_only": 0.5805860805860806,
+  "mrr_answerable_only": 0.7782182103610674,
+  "complete_evidence_rate_answerable_only": 0.2857142857142857,
+  "null_abstention_rate": 0.7777777777777778,
+  "by_question_type": {
+    "comparison_query": {
+      "questions": 35,
+      "exact_match": 0.5428571428571428,
+      "answer_f1": 0.5434402332361515,
+      "null_abstention_rate": null
+    },
+    "inference_query": {
+      "questions": 33,
+      "exact_match": 0.8484848484848485,
+      "answer_f1": 0.9191919191919191,
+      "null_abstention_rate": null
+    },
+    "null_query": {
+      "questions": 9,
+      "exact_match": 0.7777777777777778,
+      "answer_f1": 0.7777777777777778,
+      "null_abstention_rate": 0.7777777777777778
+    },
+    "temporal_query": {
+      "questions": 23,
+      "exact_match": 0.30434782608695654,
+      "answer_f1": 0.30434782608695654,
+      "null_abstention_rate": null
+    }
+  },
+  "metric_convention": {
+    "answer_metrics": "all evaluated questions, including unanswerable questions",
+    "retrieval_metrics": "answerable questions only; article-title matching",
+    "precision": "relevant retrieved chunks divided by retrieved chunks",
+    "recall": "unique supporting article titles retrieved divided by gold titles",
+    "mrr": "reciprocal rank of the first retrieved chunk with a gold title",
+    "complete_evidence_rate": "fraction of answerable questions for which all unique gold article titles were retrieved"
+  },
+  "per_question": [
+    {
+      "question_id": "q_0000",
+      "question_number": 1,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 0.6666666666666666,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "SBF’s trial starts soon, but how did he — and FTX — get here?",
+          "The FTX trial is bigger than Sam Bankman-Fried"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0001",
+      "question_number": 2,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "Donald Trump defrauded banks with 'fantasy' to build his real estate empire, judge rules in a major repudiation against the former president",
+          "The $777 million surprise: Donald Trump is getting richer"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0002",
+      "question_number": 3,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "OpenAI's ex-chairman accuses board of going rogue in firing Altman: 'Sam and I are shocked and saddened by what the board did'"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0003",
+      "question_number": 4,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.875,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "Here’s how Rainforest, a budding Stripe rival, aims to win over software companies",
+          "How the conspiracy-fueled Epoch Times went mainstream and made millions"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0004",
+      "question_number": 5,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.3333333333333333,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Vermont Sportsbook Promos and Sports Betting Launch News"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0005",
+      "question_number": 6,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.25,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Is Sam Bankman-Fried a bad ‘man’ or a good ‘boy’? Lawyers swap opening statements before first witnesses take the stand"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0006",
+      "question_number": 7,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Twitch’s money guy talks about the revenue split controversy and its monetization long game"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0007",
+      "question_number": 8,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Alcoholism, Ayahuasca and the Enlightenment of an N.F.L. Player"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0008",
+      "question_number": 9,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.875,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "ChatGPT: Everything you need to know about the AI-powered chatbot",
+          "One year later, ChatGPT is still alive and kicking"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0009",
+      "question_number": 10,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.625,
+        "recall_at_k": 0.6666666666666666,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "5 things we learned so far about the Google antitrust case",
+          "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0010",
+      "question_number": 11,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "mrr": null,
+        "complete_evidence": null,
+        "retrieved_gold_titles": []
+      },
+      "is_answerable": false,
+      "abstained": true
+    },
+    {
+      "question_id": "q_0011",
+      "question_number": 12,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 0.375,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "Where to watch England vs South Africa: Live stream, TV channel, lineups, odds for 2023 Rugby World Cup semifinal",
+          "‘Biggest win of my career’: De Minaur, Popyrin power Australia into Davis Cup final"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0012",
+      "question_number": 13,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": []
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0013",
+      "question_number": 14,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "mrr": null,
+        "complete_evidence": null,
+        "retrieved_gold_titles": []
+      },
+      "is_answerable": false,
+      "abstained": false
+    },
+    {
+      "question_id": "q_0014",
+      "question_number": 15,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "Fans react to most ‘heartbreaking’ scene in The Crown",
+          "The Crown: What is fact and what is fiction on season 6?"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0015",
+      "question_number": 16,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.25,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Amazon’s iRobot purchase sucks up formal competition concerns in EU",
+          "European consumer groups band together to fight Meta’s self-serving ad-free sub — branding it ‘unfair’ and ‘illegal’"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0016",
+      "question_number": 17,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.625,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "ASX set to drop as Wall Street’s September slump deepens",
+          "Amazon sellers sound off on the FTC's 'long-overdue' antitrust case"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0017",
+      "question_number": 18,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 0.3333333333333333,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0018",
+      "question_number": 19,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "mrr": null,
+        "complete_evidence": null,
+        "retrieved_gold_titles": []
+      },
+      "is_answerable": false,
+      "abstained": true
+    },
+    {
+      "question_id": "q_0019",
+      "question_number": 20,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.875,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Cowboys vs. 49ers live score, updates, highlights from NFL 'Sunday Night Football' game"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0020",
+      "question_number": 21,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "mrr": null,
+        "complete_evidence": null,
+        "retrieved_gold_titles": []
+      },
+      "is_answerable": false,
+      "abstained": true
+    },
+    {
+      "question_id": "q_0021",
+      "question_number": 22,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 0.25,
+        "recall_at_k": 0.3333333333333333,
+        "mrr": 0.25,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Best sportsbook bonus offers for NFL Monday Night Football Eagles vs. Seahawks: Claim over $5,000 in bonuses from Bet365, BetMGM, BetRivers, Caesars Sportsbook, DraftKings and FanDuel"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0022",
+      "question_number": 23,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.25,
+        "recall_at_k": 0.3333333333333333,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "The Steam Deck OLED improves much more than its screen"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0023",
+      "question_number": 24,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "Jada Pinkett Smith and Will Smith have been separated since 2016 - when should couples just get divorced?",
+          "Jada Pinkett Smith reveals why she and Will Smith never signed a prenup"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0024",
+      "question_number": 25,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "mrr": null,
+        "complete_evidence": null,
+        "retrieved_gold_titles": []
+      },
+      "is_answerable": false,
+      "abstained": true
+    },
+    {
+      "question_id": "q_0025",
+      "question_number": 26,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.375,
+        "recall_at_k": 0.3333333333333333,
+        "mrr": 0.2,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Taylor Swift-Travis Kelce timeline: Everything to know about rumored romance between pop star, Chiefs TE"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0026",
+      "question_number": 27,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 0.375,
+        "recall_at_k": 0.6666666666666666,
+        "mrr": 0.3333333333333333,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Epic v. Google, explained",
+          "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0027",
+      "question_number": 28,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Amazon brings conversational AI to kids with launch of ‘Explore with Alexa’"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0028",
+      "question_number": 29,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.875,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Nike misses revenue expectations for the first time in two years, beats on earnings and gross margin"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0029",
+      "question_number": 30,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "7 of the best luxury ski resorts for a five-star experience",
+          "7 of the best ski holidays in Canada"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0030",
+      "question_number": 31,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.75,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "5 things we learned so far about the Google antitrust case",
+          "Apple defends Google Search deal in court: ‘There wasn’t a valid alternative’",
+          "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0031",
+      "question_number": 32,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": []
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0032",
+      "question_number": 33,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.75,
+        "recall_at_k": 0.6666666666666666,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "OpenAI's ex-chairman accuses board of going rogue in firing Altman: 'Sam and I are shocked and saddened by what the board did'",
+          "Sam Altman ousted as OpenAI’s CEO"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0033",
+      "question_number": 34,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.375,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "Uber sexual assault survivors call for in-car cameras, tech upgrades",
+          "Uber’s Q3 numbers include impressive profitability gains, slower-than-expected growth"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0034",
+      "question_number": 35,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.625,
+        "recall_at_k": 0.6666666666666666,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "5 things we learned so far about the Google antitrust case",
+          "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0035",
+      "question_number": 36,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.375,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "ChatGPT: Everything you need to know about the AI-powered chatbot"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0036",
+      "question_number": 37,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.375,
+        "recall_at_k": 1.0,
+        "mrr": 0.3333333333333333,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "2023 Kentucky online sports betting sites: Best legal sportsbooks, promos, bonuses, mobile apps, how to bet",
+          "MLB Betting Sites & Apps - The Best Baseball Sportsbooks 2023",
+          "Vermont Sportsbook Promos and Sports Betting Launch News"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0037",
+      "question_number": 38,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.625,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "When it comes to generative AI in the enterprise, CIOs are taking it slow"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0038",
+      "question_number": 39,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "mrr": null,
+        "complete_evidence": null,
+        "retrieved_gold_titles": []
+      },
+      "is_answerable": false,
+      "abstained": false
+    },
+    {
+      "question_id": "q_0039",
+      "question_number": 40,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "mrr": null,
+        "complete_evidence": null,
+        "retrieved_gold_titles": []
+      },
+      "is_answerable": false,
+      "abstained": true
+    },
+    {
+      "question_id": "q_0040",
+      "question_number": 41,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.3333333333333333,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Deepfake election risks trigger EU call for more generative AI safeguards"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0041",
+      "question_number": 42,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 0.2,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "Thirty-seven phases of agony define Ireland’s greatest heartbreak as curse continues",
+          "‘It happens’: All Blacks defend star centre after spray as Cheika heaps pressure on ‘favourites’ New Zealand"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0042",
+      "question_number": 43,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": []
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0043",
+      "question_number": 44,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "Donald Trump defrauded banks with 'fantasy' to build his real estate empire, judge rules in a major repudiation against the former president",
+          "The $777 million surprise: Donald Trump is getting richer"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0044",
+      "question_number": 45,
+      "exact_match": 0,
+      "answer_f1": 0.6666666666666666,
+      "retrieval": {
+        "precision_at_k": 0.25,
+        "recall_at_k": 0.6666666666666666,
+        "mrr": 0.5,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Is Sam Bankman-Fried a bad ‘man’ or a good ‘boy’? Lawyers swap opening statements before first witnesses take the stand",
+          "The jury finally hears from Sam Bankman-Fried"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0045",
+      "question_number": 46,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.75,
+        "recall_at_k": 0.6666666666666666,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "How ego and fear fuelled the rise of artificial intelligence",
+          "OpenAI's ex-chairman accuses board of going rogue in firing Altman: 'Sam and I are shocked and saddened by what the board did'"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0046",
+      "question_number": 47,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.75,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "More from the US v Google trial: vertical search, pre-installs and the case of Firefox/Yahoo",
+          "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line",
+          "The people who ruined the internet"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0047",
+      "question_number": 48,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "The small and affordable EVs we lost in 2023",
+          "Trump and the GOP are trying to drive a wedge between autoworkers and EVs"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0048",
+      "question_number": 49,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "mrr": null,
+        "complete_evidence": null,
+        "retrieved_gold_titles": []
+      },
+      "is_answerable": false,
+      "abstained": true
+    },
+    {
+      "question_id": "q_0049",
+      "question_number": 50,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "mrr": null,
+        "complete_evidence": null,
+        "retrieved_gold_titles": []
+      },
+      "is_answerable": false,
+      "abstained": true
+    },
+    {
+      "question_id": "q_0050",
+      "question_number": 51,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.625,
+        "recall_at_k": 0.6666666666666666,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line",
+          "What to know about Fortnite maker Epic Games’ antitrust battle with Google, starting today"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0051",
+      "question_number": 52,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "Mattel slammed for ‘inaccurate’ Cherokee Barbie",
+          "The best movies of 2023 so far"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0052",
+      "question_number": 53,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.625,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "Leaky defence ‘isn’t good enough’ and ‘scars’ grow from throwing away leads – It’s all going wrong for Manchester United in Europe",
+          "Manchester United face Galatasaray with high hopes but bad memories"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0053",
+      "question_number": 54,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.25,
+        "recall_at_k": 0.3333333333333333,
+        "mrr": 0.3333333333333333,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Apple defends Google Search deal in court: ‘There wasn’t a valid alternative’"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0054",
+      "question_number": 55,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 0.25,
+        "recall_at_k": 0.5,
+        "mrr": 0.14285714285714285,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Israel’s startup ecosystem: down but not out"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0055",
+      "question_number": 56,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.25,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "NFL standings: Updated AFC, NFC playoff picture for Week 13 of 2023 season"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0056",
+      "question_number": 57,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.625,
+        "recall_at_k": 0.6666666666666666,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Fantasy Football WR PPR Rankings Week 14: Who to start, best sleepers at wide receiver",
+          "Fantasy Football Week 16 Wide Receiver Preview: Waiver adds, DFS plays, and more"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0057",
+      "question_number": 58,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.3333333333333333,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Vermont Sportsbook Promos and Sports Betting Launch News"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0058",
+      "question_number": 59,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 0.625,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "Canelo Alvarez vs Jermell Charlo live fight updates, results, highlights from 2023 boxing fight",
+          "‘As clinical as it gets’: Unbeaten Aussie moves to 24-0 with stunning first-round KO of hapless Englishman"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0059",
+      "question_number": 60,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 0.375,
+        "recall_at_k": 0.6666666666666666,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "5 things we learned so far about the Google antitrust case",
+          "Tim Sweeney on Epic’s victory royale over Google"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0060",
+      "question_number": 61,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.25,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "Inter Miami vs FC Cincinnati live score, result, updates, highlights with Lionel Messi's MLS playoffs on line",
+          "Watch Argentina vs Paraguay live stream, TV channel, lineups, betting odds for World Cup qualifying match"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0061",
+      "question_number": 62,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": []
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0062",
+      "question_number": 63,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 0.125,
+        "recall_at_k": 0.5,
+        "mrr": 0.3333333333333333,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Best sportsbook bonus offers for NFL Monday Night Football Eagles vs. Seahawks: Claim over $5,000 in bonuses from Bet365, BetMGM, BetRivers, Caesars Sportsbook, DraftKings and FanDuel"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0063",
+      "question_number": 64,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.875,
+        "recall_at_k": 0.3333333333333333,
+        "mrr": 0.5,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Meta has a moderation bias problem, not just a ‘bug,’ that’s suppressing Palestinian voices"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0064",
+      "question_number": 65,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "SBF’s trial starts soon, but how did he — and FTX — get here?",
+          "Sex, Signal messages, and sabotaging FTX's code: SBF execs and Bahamas roommates tell all in court"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0065",
+      "question_number": 66,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.625,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "5 things we learned so far about the Google antitrust case",
+          "Is Google Search better than the rest? And is that fair?",
+          "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0066",
+      "question_number": 67,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.25,
+        "recall_at_k": 0.25,
+        "mrr": 0.2,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Apple defends Google Search deal in court: ‘There wasn’t a valid alternative’"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0067",
+      "question_number": 68,
+      "exact_match": 0,
+      "answer_f1": 0.6666666666666666,
+      "retrieval": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": []
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0068",
+      "question_number": 69,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.125,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Creatives across industries are strategizing together around AI concerns"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0069",
+      "question_number": 70,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.125,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "The best Black Friday deals you can get for under $25"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0070",
+      "question_number": 71,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": []
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0071",
+      "question_number": 72,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 0.625,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "NFL Fantasy Football Week 5 Lineup Decisions: Starts, Sits, Sleepers, Busts to know for every game"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0072",
+      "question_number": 73,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 0.125,
+        "recall_at_k": 0.5,
+        "mrr": 0.125,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "NFL power rankings: Lions, 49ers level up; Texans jump Bengals, Bills; Jets, Patriots sink to bottom for Week 11"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0073",
+      "question_number": 74,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.625,
+        "recall_at_k": 0.6666666666666666,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Bears vs. Vikings live score, updates, highlights from NFL 'Monday Night Football' game",
+          "NFL Fantasy Football Week 5 Lineup Decisions: Starts, Sits, Sleepers, Busts to know for every game"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0074",
+      "question_number": 75,
+      "exact_match": 0,
+      "answer_f1": 0.5,
+      "retrieval": {
+        "precision_at_k": 0.625,
+        "recall_at_k": 0.3333333333333333,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Everton players and fans will be fired up by points penalty, asserts Sean Dyche"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0075",
+      "question_number": 76,
+      "exact_match": 0,
+      "answer_f1": 0.5,
+      "retrieval": {
+        "precision_at_k": 0.25,
+        "recall_at_k": 0.5,
+        "mrr": 0.16666666666666666,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Buckle up for more ‘turbulence’ in the housing market, BofA says—it’s a housing recession, 1980s style"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0076",
+      "question_number": 77,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "These Are Our Favorite Walmart Cyber Monday Deals"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0077",
+      "question_number": 78,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.25,
+        "recall_at_k": 0.3333333333333333,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0078",
+      "question_number": 79,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.375,
+        "recall_at_k": 0.5,
+        "mrr": 0.2,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "In the end, the FTX trial was about the friends screwed along the way",
+          "Sam Bankman-Fried was a terrible boyfriend"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0079",
+      "question_number": 80,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 0.125,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "UFC 295 predictions, best bets, odds: Tom Aspinall, Mackenzie Dern among top picks to consider"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0080",
+      "question_number": 81,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.25,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line",
+          "Tim Sweeney on Epic’s victory royale over Google"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0081",
+      "question_number": 82,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "2023 Kentucky online sports betting sites: Best legal sportsbooks, promos, bonuses, mobile apps, how to bet",
+          "Vermont Sportsbook Promos and Sports Betting Launch News"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0082",
+      "question_number": 83,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Martin Scorsese’s late-stage career has proved Quentin Tarantino wrong"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0083",
+      "question_number": 84,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": []
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0084",
+      "question_number": 85,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.625,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Bears vs. Vikings live score, updates, highlights from NFL 'Monday Night Football' game"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0085",
+      "question_number": 86,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.375,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "How ego and fear fuelled the rise of artificial intelligence",
+          "OpenAI's ex-chairman accuses board of going rogue in firing Altman: 'Sam and I are shocked and saddened by what the board did'"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0086",
+      "question_number": 87,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.75,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "5 things we learned so far about the Google antitrust case",
+          "More from the US v Google trial: vertical search, pre-installs and the case of Firefox/Yahoo",
+          "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0087",
+      "question_number": 88,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 0.75,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "He’s Hockey’s Brightest Young Star. This Is What Makes His Shot So Special."
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0088",
+      "question_number": 89,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": []
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0089",
+      "question_number": 90,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "'They seemed primed to take over': How the Great Dying doomed the 'beast tooth' and set the stage for the dawn of the dinosaurs",
+          "'We know far more about the deep ocean than the moon or Mars,' says explorer Jon Copley"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0090",
+      "question_number": 91,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": []
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0091",
+      "question_number": 92,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "The best Barbarian builds and skills in Diablo 4",
+          "The best Sorcerer builds and skills in Diablo 4"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0092",
+      "question_number": 93,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.75,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "Gen Z just saw the worst war in Israel in 50 years break out all over the internet, but they were raised on 'disturbing images'",
+          "WebSummit derailed by founder’s public fight with those supporting Israel in Hamas conflict"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0093",
+      "question_number": 94,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.125,
+        "recall_at_k": 0.25,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Sam Bankman-Fried was a terrible boyfriend"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0094",
+      "question_number": 95,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.75,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "He’s Hockey’s Brightest Young Star. This Is What Makes His Shot So Special."
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0095",
+      "question_number": 96,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 0.875,
+        "recall_at_k": 0.3333333333333333,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Taylor Swift-Travis Kelce timeline: Everything to know about rumored romance between pop star, Chiefs TE"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0096",
+      "question_number": 97,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": []
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0097",
+      "question_number": 98,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.625,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "5 things we learned so far about the Google antitrust case",
+          "Is Google Search better than the rest? And is that fair?",
+          "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0098",
+      "question_number": 99,
+      "exact_match": 0,
+      "answer_f1": 0.020408163265306124,
+      "retrieval": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "Line Shopping in Sports Betting - How to Find the Best Odds",
+          "NBA Rookie of the Year Odds - Wembanyama the early favorite",
+          "The Best NBA Betting Sites and Apps for the 2023-24 Season"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0099",
+      "question_number": 100,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 0.25,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Moneyline Betting - What is the Moneyline and How Does it Work?"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    }
+  ],
+  "hhem_faithfulness": {
+    "questions_scored": 100,
+    "mean_support_score": 0.46567768752574923,
+    "interpretation": "model-based context-support signal, not a calibrated probability"
+  },
+  "pipeline_config": {
+    "pipeline": "two_hop_contriever_deberta_reformulation_minilm_rerank_llama_ollama",
+    "retriever_model": "facebook/contriever-msmarco",
+    "reformulator_model": "microsoft/deberta-v3-base",
+    "reformulation_method": "deberta_v3_encoder_sentence_ranking_and_term_extraction",
+    "reformulator_batch_size": 16,
+    "reformulator_max_length": 192,
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "llm_model": "llama3:8b",
+    "hop1_k": 10,
+    "hop2_k": 15,
+    "final_k": 8,
+    "question_start": 1,
+    "num_questions_requested": 100,
+    "device": "auto",
+    "ollama_url": "http://localhost:11434/api/generate",
+    "answer_num_ctx": 4096,
+    "answer_num_predict": 64,
+    "rerank_batch_size": 8,
+    "reranker_max_length": 512,
+    "hhem_model": "vectara/hallucination_evaluation_model",
+    "hhem_batch_size": 4,
+    "hhem_device": null,
+    "hhem_threshold": null
+  },
+  "faithfulness_hhem": {
+    "model_id": "vectara/hallucination_evaluation_model",
+    "device": "mps",
+    "batch_size": 1,
+    "threshold": null,
+    "questions_scored": 100,
+    "claims_evaluated": 103,
+    "average_score": 0.46567768752574923
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "questions_evaluated": 5,
+  "exact_match": 0.8,
+  "answer_f1": 0.8,
+  "answerable_questions": 5,
+  "unanswerable_questions": 0,
+  "precision_at_k_answerable_only": 0.775,
+  "recall_at_k_answerable_only": 0.7,
+  "mrr_answerable_only": 1.0,
+  "complete_evidence_rate_answerable_only": 0.4,
+  "null_abstention_rate": null,
+  "by_question_type": {
+    "comparison_query": {
+      "questions": 1,
+      "exact_match": 1.0,
+      "answer_f1": 1.0,
+      "null_abstention_rate": null
+    },
+    "inference_query": {
+      "questions": 4,
+      "exact_match": 0.75,
+      "answer_f1": 0.75,
+      "null_abstention_rate": null
+    }
+  },
+  "metric_convention": {
+    "answer_metrics": "all evaluated questions, including unanswerable questions",
+    "retrieval_metrics": "answerable questions only; article-title matching",
+    "precision": "relevant retrieved chunks divided by retrieved chunks",
+    "recall": "unique supporting article titles retrieved divided by gold titles",
+    "mrr": "reciprocal rank of the first retrieved chunk with a gold title",
+    "complete_evidence_rate": "fraction of answerable questions for which all unique gold article titles were retrieved"
+  },
+  "per_question": [
+    {
+      "question_id": "q_0000",
+      "question_number": 1,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 0.6666666666666666,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "SBF’s trial starts soon, but how did he — and FTX — get here?",
+          "The FTX trial is bigger than Sam Bankman-Fried"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0001",
+      "question_number": 2,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "Donald Trump defrauded banks with 'fantasy' to build his real estate empire, judge rules in a major repudiation against the former president",
+          "The $777 million surprise: Donald Trump is getting richer"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0002",
+      "question_number": 3,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 0.5,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "OpenAI's ex-chairman accuses board of going rogue in firing Altman: 'Sam and I are shocked and saddened by what the board did'"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0003",
+      "question_number": 4,
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval": {
+        "precision_at_k": 0.875,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "complete_evidence": true,
+        "retrieved_gold_titles": [
+          "Here’s how Rainforest, a budding Stripe rival, aims to win over software companies",
+          "How the conspiracy-fueled Epoch Times went mainstream and made millions"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    },
+    {
+      "question_id": "q_0004",
+      "question_number": 5,
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.3333333333333333,
+        "mrr": 1.0,
+        "complete_evidence": false,
+        "retrieved_gold_titles": [
+          "Vermont Sportsbook Promos and Sports Betting Launch News"
+        ]
+      },
+      "is_answerable": true,
+      "abstained": null
+    }
+  ],
+  "hhem_faithfulness": {
+    "questions_scored": 5,
+    "mean_support_score": 0.667653626203537,
+    "interpretation": "model-based context-support signal, not a calibrated probability"
+  },
+  "pipeline_config": {
+    "pipeline": "two_hop_contriever_deberta_reformulation_minilm_rerank_llama_ollama",
+    "retriever_model": "facebook/contriever-msmarco",
+    "reformulator_model": "microsoft/deberta-v3-base",
+    "reformulation_method": "deberta_v3_encoder_sentence_ranking_and_term_extraction",
+    "reformulator_batch_size": 16,
+    "reformulator_max_length": 192,
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "llm_model": "llama3:8b",
+    "hop1_k": 10,
+    "hop2_k": 15,
+    "final_k": 8,
+    "question_start": 1,
+    "num_questions_requested": 5,
+    "device": "auto",
+    "ollama_url": "http://localhost:11434/api/generate",
+    "answer_num_ctx": 4096,
+    "answer_num_predict": 64,
+    "rerank_batch_size": 8,
+    "reranker_max_length": 512,
+    "hhem_model": "vectara/hallucination_evaluation_model",
+    "hhem_batch_size": 4,
+    "hhem_device": null,
+    "hhem_threshold": null
+  },
+  "faithfulness_hhem": {
+    "model_id": "vectara/hallucination_evaluation_model",
+    "device": "mps",
+    "batch_size": 1,
+    "threshold": null,
+    "questions_scored": 5,
+    "claims_evaluated": 5,
+    "average_score": 0.667653626203537
+  }
+}
