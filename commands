@@ -1,3 +1,11 @@
+./.venv/bin/python run_integrated_rag.py \
+  --num-questions 5 \
+  --hop1-k 10 \
+  --hop2-k 15 \
+  --final-k 8 \
+  --llm-model llama3:8b
+
+
 python run_direct_r10_prompt_v3.py \                                                               --num-questions 100 \ 
   --top-k 5 \
   --embed-batch-size 32 \
@@ -19,7 +27,7 @@ python run_direct_r10_prompt_v3.py \
   --num-context 4096 \
   --num-predict 64
 
-python run_direct_r10_prompt_v3.py \
+./.venv/bin/python run_direct_r10_prompt_v3.py \
   --num-questions 100 \
   --top-k 5 \
   --rerank \

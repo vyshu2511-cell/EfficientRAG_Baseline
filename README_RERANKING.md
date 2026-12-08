@@ -26,7 +26,7 @@ The existing requirements already include `torch` and `transformers`; no new Pyt
 ollama pull llama3.2:latest
 
 OLLAMA_NUM_PARALLEL=2 \
-python run_direct_r10_prompt_v3.py \
+./.venv/bin/python run_direct_r10_prompt_v3.py \
   --num-questions 2556 \
   --top-k 10 \
   --rerank \

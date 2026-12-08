@@ -38,7 +38,6 @@ six==1.17.0
 sympy==1.14.0
 threadpoolctl==3.7.0
 tokenizers==0.23.3
-torch==2.14.1
 tqdm==4.70.1
 transformers==5.20.2
 truststore==0.10.5
@@ -46,3 +45,4 @@ typer==0.27.3
 typing_extensions==4.16.0
 tzdata==2026.6
 urllib3==2.8.0
+torch>=2.2

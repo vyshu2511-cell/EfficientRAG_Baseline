@@ -1,0 +1,1503 @@
+{
+  "config": {
+    "pipeline": "two_hop_contriever_merge_minilm_rerank_llama_ollama",
+    "retriever_model": "facebook/contriever-msmarco",
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "llm_model": "llama3:8b",
+    "hop1_k": 10,
+    "hop2_k": 15,
+    "final_k": 8,
+    "question_start": 1,
+    "num_questions_requested": 5,
+    "device": "auto",
+    "ollama_url": "http://localhost:11434/api/generate",
+    "reformulation_num_ctx": 8192,
+    "query_num_predict": 256,
+    "answer_num_ctx": 4096,
+    "answer_num_predict": 64,
+    "rerank_batch_size": 8,
+    "reranker_max_length": 512,
+    "hhem_model": "vectara/hallucination_evaluation_model",
+    "hhem_batch_size": 4,
+    "hhem_device": null,
+    "hhem_threshold": null
+  },
+  "questions_evaluated": 5,
+  "retriever": "facebook/contriever-msmarco",
+  "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "generator": "llama3:8b",
+  "results": [
+    {
+      "question_number": 1,
+      "question_id": "q_0000",
+      "question_type": "inference_query",
+      "question": "Who is the individual associated with the cryptocurrency industry facing a criminal trial on fraud and conspiracy charges, as reported by both The Verge and TechCrunch, and is accused by prosecutors of committing fraud for personal gain?",
+      "reference_answer": "Sam Bankman-Fried",
+      "generated_answer": "Sam Bankman-Fried",
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval_strategy": "two_hop_contriever_query_reformulation_then_minilm_reranking",
+      "hop1_candidate_count": 10,
+      "hop2_candidate_count": 15,
+      "merged_unique_candidate_count": 17,
+      "reformulated_query": "What is the specific criminal trial date and location for Sam Bankman-Fried, as reported by both The Verge and TechCrunch, and is accused by prosecutors of committing fraud for personal gain?",
+      "retrieval_rounds": [
+        {
+          "hop": 1,
+          "query": "Who is the individual associated with the cryptocurrency industry facing a criminal trial on fraud and conspiracy charges, as reported by both The Verge and TechCrunch, and is accused by prosecutors of committing fraud for personal gain?",
+          "retrieved_chunk_indices": [
+            1761,
+            70,
+            1760,
+            844,
+            2266,
+            1757,
+            2269,
+            79,
+            2267,
+            2851
+          ],
+          "new_unique_chunks": 10
+        },
+        {
+          "hop": 2,
+          "query": "What is the specific criminal trial date and location for Sam Bankman-Fried, as reported by both The Verge and TechCrunch, and is accused by prosecutors of committing fraud for personal gain?",
+          "retrieved_chunk_indices": [
+            844,
+            2851,
+            2269,
+            2267,
+            1625,
+            1761,
+            70,
+            231,
+            2856,
+            845,
+            79,
+            2266,
+            846,
+            474,
+            1763
+          ],
+          "new_unique_chunks": 7
+        }
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_index": 1757,
+          "chunk_id": "doc_0175_chunk_0000",
+          "document_id": "doc_0175",
+          "title": "The FTX trial is bigger than Sam Bankman-Fried",
+          "url": "https://www.theverge.com/2023/9/28/23893269/ftx-sam-bankman-fried-trial-evidence-crypto",
+          "source": "The Verge",
+          "score": 1.7360312938690186,
+          "reranker_score": 1.7768913507461548,
+          "retrieval_hops": [
+            1
+          ],
+          "hop_scores": {
+            "1": 1.7360312938690186
+          },
+          "retrieval_queries": [
+            "Who is the individual associated with the cryptocurrency industry facing a criminal trial on fraud and conspiracy charges, as reported by both The Verge and TechCrunch, and is accused by prosecutors of committing fraud for personal gain?"
+          ],
+          "rerank_rank": 1
+        },
+        {
+          "chunk_index": 2266,
+          "chunk_id": "doc_0226_chunk_0000",
+          "document_id": "doc_0226",
+          "title": "Sex, Signal messages, and sabotaging FTX's code: SBF execs and Bahamas roommates tell all in court",
+          "url": "https://www.cnbc.com/2023/10/06/sex-signal-messages-and-sabotaging-ftxs-code-sbf-criminal-trial.html",
+          "source": "Cnbc | World Business News Leader",
+          "score": 1.804159164428711,
+          "reranker_score": -0.5857570171356201,
+          "retrieval_hops": [
+            1,
+            2
+          ],
+          "hop_scores": {
+            "1": 1.748854160308838,
+            "2": 1.804159164428711
+          },
+          "retrieval_queries": [
+            "Who is the individual associated with the cryptocurrency industry facing a criminal trial on fraud and conspiracy charges, as reported by both The Verge and TechCrunch, and is accused by prosecutors of committing fraud for personal gain?",
+            "What is the specific criminal trial date and location for Sam Bankman-Fried, as reported by both The Verge and TechCrunch, and is accused by prosecutors of committing fraud for personal gain?"
+          ],
+          "rerank_rank": 2
+        },
+        {
+          "chunk_index": 1761,
+          "chunk_id": "doc_0175_chunk_0004",
+          "document_id": "doc_0175",
+          "title": "The FTX trial is bigger than Sam Bankman-Fried",
+          "url": "https://www.theverge.com/2023/9/28/23893269/ftx-sam-bankman-fried-trial-evidence-crypto",
+          "source": "The Verge",
+          "score": 1.8590681552886963,
+          "reranker_score": -0.6478168368339539,
+          "retrieval_hops": [
+            1,
+            2
+          ],
+          "hop_scores": {
+            "1": 1.8246554136276245,
+            "2": 1.8590681552886963
+          },
+          "retrieval_queries": [
+            "Who is the individual associated with the cryptocurrency industry facing a criminal trial on fraud and conspiracy charges, as reported by both The Verge and TechCrunch, and is accused by prosecutors of committing fraud for personal gain?",
+            "What is the specific criminal trial date and location for Sam Bankman-Fried, as reported by both The Verge and TechCrunch, and is accused by prosecutors of committing fraud for personal gain?"
+          ],
+          "rerank_rank": 3
+        },
+        {
+          "chunk_index": 2269,
+          "chunk_id": "doc_0226_chunk_0003",
+          "document_id": "doc_0226",
+          "title": "Sex, Signal messages, and sabotaging FTX's code: SBF execs and Bahamas roommates tell all in court",
+          "url": "https://www.cnbc.com/2023/10/06/sex-signal-messages-and-sabotaging-ftxs-code-sbf-criminal-trial.html",
+          "source": "Cnbc | World Business News Leader",
+          "score": 1.9104080200195312,
+          "reranker_score": -0.953843355178833,
+          "retrieval_hops": [
+            1,
+            2
+          ],
+          "hop_scores": {
+            "1": 1.7257046699523926,
+            "2": 1.9104080200195312
+          },
+          "retrieval_queries": [
+            "Who is the individual associated with the cryptocurrency industry facing a criminal trial on fraud and conspiracy charges, as reported by both The Verge and TechCrunch, and is accused by prosecutors of committing fraud for personal gain?",
+            "What is the specific criminal trial date and location for Sam Bankman-Fried, as reported by both The Verge and TechCrunch, and is accused by prosecutors of committing fraud for personal gain?"
+          ],
+          "rerank_rank": 4
+        },
+        {
+          "chunk_index": 79,
+          "chunk_id": "doc_0010_chunk_0003",
+          "document_id": "doc_0010",
+          "title": "SBF’s trial starts soon, but how did he — and FTX — get here?",
+          "url": "https://techcrunch.com/2023/10/01/ftx-lawsuit-timeline/",
+          "source": "TechCrunch",
+          "score": 1.8114521503448486,
+          "reranker_score": -1.1287274360656738,
+          "retrieval_hops": [
+            1,
+            2
+          ],
+          "hop_scores": {
+            "1": 1.694502353668213,
+            "2": 1.8114521503448486
+          },
+          "retrieval_queries": [
+            "Who is the individual associated with the cryptocurrency industry facing a criminal trial on fraud and conspiracy charges, as reported by both The Verge and TechCrunch, and is accused by prosecutors of committing fraud for personal gain?",
+            "What is the specific criminal trial date and location for Sam Bankman-Fried, as reported by both The Verge and TechCrunch, and is accused by prosecutors of committing fraud for personal gain?"
+          ],
+          "rerank_rank": 5
+        },
+        {
+          "chunk_index": 1760,
+          "chunk_id": "doc_0175_chunk_0003",
+          "document_id": "doc_0175",
+          "title": "The FTX trial is bigger than Sam Bankman-Fried",
+          "url": "https://www.theverge.com/2023/9/28/23893269/ftx-sam-bankman-fried-trial-evidence-crypto",
+          "source": "The Verge",
+          "score": 1.7982611656188965,
+          "reranker_score": -1.1634166240692139,
+          "retrieval_hops": [
+            1
+          ],
+          "hop_scores": {
+            "1": 1.7982611656188965
+          },
+          "retrieval_queries": [
+            "Who is the individual associated with the cryptocurrency industry facing a criminal trial on fraud and conspiracy charges, as reported by both The Verge and TechCrunch, and is accused by prosecutors of committing fraud for personal gain?"
+          ],
+          "rerank_rank": 6
+        },
+        {
+          "chunk_index": 2267,
+          "chunk_id": "doc_0226_chunk_0001",
+          "document_id": "doc_0226",
+          "title": "Sex, Signal messages, and sabotaging FTX's code: SBF execs and Bahamas roommates tell all in court",
+          "url": "https://www.cnbc.com/2023/10/06/sex-signal-messages-and-sabotaging-ftxs-code-sbf-criminal-trial.html",
+          "source": "Cnbc | World Business News Leader",
+          "score": 1.9056594371795654,
+          "reranker_score": -1.6846787929534912,
+          "retrieval_hops": [
+            1,
+            2
+          ],
+          "hop_scores": {
+            "1": 1.6862998008728027,
+            "2": 1.9056594371795654
+          },
+          "retrieval_queries": [
+            "Who is the individual associated with the cryptocurrency industry facing a criminal trial on fraud and conspiracy charges, as reported by both The Verge and TechCrunch, and is accused by prosecutors of committing fraud for personal gain?",
+            "What is the specific criminal trial date and location for Sam Bankman-Fried, as reported by both The Verge and TechCrunch, and is accused by prosecutors of committing fraud for personal gain?"
+          ],
+          "rerank_rank": 7
+        },
+        {
+          "chunk_index": 844,
+          "chunk_id": "doc_0086_chunk_0000",
+          "document_id": "doc_0086",
+          "title": "Sam Bankman-Fried was a terrible boyfriend",
+          "url": "https://www.theverge.com/2023/10/10/23912036/sam-bankman-fried-ftx-caroline-ellison-alameda-research",
+          "source": "The Verge",
+          "score": 1.9598798751831055,
+          "reranker_score": -1.8636572360992432,
+          "retrieval_hops": [
+            1,
+            2
+          ],
+          "hop_scores": {
+            "1": 1.7565629482269287,
+            "2": 1.9598798751831055
+          },
+          "retrieval_queries": [
+            "Who is the individual associated with the cryptocurrency industry facing a criminal trial on fraud and conspiracy charges, as reported by both The Verge and TechCrunch, and is accused by prosecutors of committing fraud for personal gain?",
+            "What is the specific criminal trial date and location for Sam Bankman-Fried, as reported by both The Verge and TechCrunch, and is accused by prosecutors of committing fraud for personal gain?"
+          ],
+          "rerank_rank": 8
+        }
+      ],
+      "faithfulness_hhem": {
+        "status": "scored",
+        "threshold": null,
+        "overall_score": 0.755715012550354,
+        "claims": [
+          {
+            "claim": "Sam Bankman-Fried",
+            "score": 0.755715012550354,
+            "status": "scored",
+            "evidence_refs": [
+              {
+                "chunk_index": 1757,
+                "title": "The FTX trial is bigger than Sam Bankman-Fried",
+                "document_id": "doc_0175",
+                "url": "https://www.theverge.com/2023/9/28/23893269/ftx-sam-bankman-fried-trial-evidence-crypto"
+              },
+              {
+                "chunk_index": 2266,
+                "title": "Sex, Signal messages, and sabotaging FTX's code: SBF execs and Bahamas roommates tell all in court",
+                "document_id": "doc_0226",
+                "url": "https://www.cnbc.com/2023/10/06/sex-signal-messages-and-sabotaging-ftxs-code-sbf-criminal-trial.html"
+              },
+              {
+                "chunk_index": 1761,
+                "title": "The FTX trial is bigger than Sam Bankman-Fried",
+                "document_id": "doc_0175",
+                "url": "https://www.theverge.com/2023/9/28/23893269/ftx-sam-bankman-fried-trial-evidence-crypto"
+              },
+              {
+                "chunk_index": 2269,
+                "title": "Sex, Signal messages, and sabotaging FTX's code: SBF execs and Bahamas roommates tell all in court",
+                "document_id": "doc_0226",
+                "url": "https://www.cnbc.com/2023/10/06/sex-signal-messages-and-sabotaging-ftxs-code-sbf-criminal-trial.html"
+              },
+              {
+                "chunk_index": 79,
+                "title": "SBF’s trial starts soon, but how did he — and FTX — get here?",
+                "document_id": "doc_0010",
+                "url": "https://techcrunch.com/2023/10/01/ftx-lawsuit-timeline/"
+              },
+              {
+                "chunk_index": 1760,
+                "title": "The FTX trial is bigger than Sam Bankman-Fried",
+                "document_id": "doc_0175",
+                "url": "https://www.theverge.com/2023/9/28/23893269/ftx-sam-bankman-fried-trial-evidence-crypto"
+              },
+              {
+                "chunk_index": 2267,
+                "title": "Sex, Signal messages, and sabotaging FTX's code: SBF execs and Bahamas roommates tell all in court",
+                "document_id": "doc_0226",
+                "url": "https://www.cnbc.com/2023/10/06/sex-signal-messages-and-sabotaging-ftxs-code-sbf-criminal-trial.html"
+              },
+              {
+                "chunk_index": 844,
+                "title": "Sam Bankman-Fried was a terrible boyfriend",
+                "document_id": "doc_0086",
+                "url": "https://www.theverge.com/2023/10/10/23912036/sam-bankman-fried-ftx-caroline-ellison-alameda-research"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_number": 2,
+      "question_id": "q_0001",
+      "question_type": "inference_query",
+      "question": "Which individual is implicated in both inflating the value of a Manhattan apartment to a figure not yet achieved in New York City's real estate history, according to 'Fortune', and is also accused of adjusting this apartment's valuation to compensate for a loss in another asset's worth, as reported by 'The Age'?",
+      "reference_answer": "Donald Trump",
+      "generated_answer": "Donald Trump",
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval_strategy": "two_hop_contriever_query_reformulation_then_minilm_reranking",
+      "hop1_candidate_count": 10,
+      "hop2_candidate_count": 15,
+      "merged_unique_candidate_count": 15,
+      "reformulated_query": "What is the value of the Manhattan apartment that Trump claimed was nearly three times its actual size and valued at $327 million, as reported by 'The Age'?",
+      "retrieval_rounds": [
+        {
+          "hop": 1,
+          "query": "Which individual is implicated in both inflating the value of a Manhattan apartment to a figure not yet achieved in New York City's real estate history, according to 'Fortune', and is also accused of adjusting this apartment's valuation to compensate for a loss in another asset's worth, as reported by 'The Age'?",
+          "retrieved_chunk_indices": [
+            4744,
+            4742,
+            4743,
+            4754,
+            4746,
+            4745,
+            4748,
+            4751,
+            4753,
+            4749
+          ],
+          "new_unique_chunks": 10
+        },
+        {
+          "hop": 2,
+          "query": "What is the value of the Manhattan apartment that Trump claimed was nearly three times its actual size and valued at $327 million, as reported by 'The Age'?",
+          "retrieved_chunk_indices": [
+            4751,
+            4754,
+            4753,
+            4752,
+            4744,
+            4748,
+            4750,
+            4749,
+            4755,
+            4743,
+            4747,
+            4746,
+            4745,
+            4742,
+            5221
+          ],
+          "new_unique_chunks": 5
+        }
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_index": 4744,
+          "chunk_id": "doc_0529_chunk_0002",
+          "document_id": "doc_0529",
+          "title": "Donald Trump defrauded banks with 'fantasy' to build his real estate empire, judge rules in a major repudiation against the former president",
+          "url": "https://fortune.com/2023/09/26/donald-trump-fraud-banks-insurers-real-estate-judge-new-york/",
+          "source": "Fortune",
+          "score": 1.8942139148712158,
+          "reranker_score": -0.5062195062637329,
+          "retrieval_hops": [
+            1,
+            2
+          ],
+          "hop_scores": {
+            "1": 1.561064600944519,
+            "2": 1.8942139148712158
+          },
+          "retrieval_queries": [
+            "Which individual is implicated in both inflating the value of a Manhattan apartment to a figure not yet achieved in New York City's real estate history, according to 'Fortune', and is also accused of adjusting this apartment's valuation to compensate for a loss in another asset's worth, as reported by 'The Age'?",
+            "What is the value of the Manhattan apartment that Trump claimed was nearly three times its actual size and valued at $327 million, as reported by 'The Age'?"
+          ],
+          "rerank_rank": 1
+        },
+        {
+          "chunk_index": 4753,
+          "chunk_id": "doc_0530_chunk_0005",
+          "document_id": "doc_0530",
+          "title": "The $777 million surprise: Donald Trump is getting richer",
+          "url": "https://www.theage.com.au/business/companies/the-777-million-surprise-donald-trump-is-getting-richer-20231108-p5eicf.html?ref=rss&utm_medium=rss&utm_source=rss_business",
+          "source": "The Age",
+          "score": 1.9407885074615479,
+          "reranker_score": -1.3785426616668701,
+          "retrieval_hops": [
+            1,
+            2
+          ],
+          "hop_scores": {
+            "1": 1.3633127212524414,
+            "2": 1.9407885074615479
+          },
+          "retrieval_queries": [
+            "Which individual is implicated in both inflating the value of a Manhattan apartment to a figure not yet achieved in New York City's real estate history, according to 'Fortune', and is also accused of adjusting this apartment's valuation to compensate for a loss in another asset's worth, as reported by 'The Age'?",
+            "What is the value of the Manhattan apartment that Trump claimed was nearly three times its actual size and valued at $327 million, as reported by 'The Age'?"
+          ],
+          "rerank_rank": 2
+        },
+        {
+          "chunk_index": 4754,
+          "chunk_id": "doc_0530_chunk_0006",
+          "document_id": "doc_0530",
+          "title": "The $777 million surprise: Donald Trump is getting richer",
+          "url": "https://www.theage.com.au/business/companies/the-777-million-surprise-donald-trump-is-getting-richer-20231108-p5eicf.html?ref=rss&utm_medium=rss&utm_source=rss_business",
+          "source": "The Age",
+          "score": 1.9512321949005127,
+          "reranker_score": -2.0030672550201416,
+          "retrieval_hops": [
+            1,
+            2
+          ],
+          "hop_scores": {
+            "1": 1.4591305255889893,
+            "2": 1.9512321949005127
+          },
+          "retrieval_queries": [
+            "Which individual is implicated in both inflating the value of a Manhattan apartment to a figure not yet achieved in New York City's real estate history, according to 'Fortune', and is also accused of adjusting this apartment's valuation to compensate for a loss in another asset's worth, as reported by 'The Age'?",
+            "What is the value of the Manhattan apartment that Trump claimed was nearly three times its actual size and valued at $327 million, as reported by 'The Age'?"
+          ],
+          "rerank_rank": 3
+        },
+        {
+          "chunk_index": 4752,
+          "chunk_id": "doc_0530_chunk_0004",
+          "document_id": "doc_0530",
+          "title": "The $777 million surprise: Donald Trump is getting richer",
+          "url": "https://www.theage.com.au/business/companies/the-777-million-surprise-donald-trump-is-getting-richer-20231108-p5eicf.html?ref=rss&utm_medium=rss&utm_source=rss_business",
+          "source": "The Age",
+          "score": 1.8998725414276123,
+          "reranker_score": -2.6940035820007324,
+          "retrieval_hops": [
+            2
+          ],
+          "hop_scores": {
+            "2": 1.8998725414276123
+          },
+          "retrieval_queries": [
+            "What is the value of the Manhattan apartment that Trump claimed was nearly three times its actual size and valued at $327 million, as reported by 'The Age'?"
+          ],
+          "rerank_rank": 4
+        },
+        {
+          "chunk_index": 4748,
+          "chunk_id": "doc_0530_chunk_0000",
+          "document_id": "doc_0530",
+          "title": "The $777 million surprise: Donald Trump is getting richer",
+          "url": "https://www.theage.com.au/business/companies/the-777-million-surprise-donald-trump-is-getting-richer-20231108-p5eicf.html?ref=rss&utm_medium=rss&utm_source=rss_business",
+          "source": "The Age",
+          "score": 1.8770581483840942,
+          "reranker_score": -3.5942704677581787,
+          "retrieval_hops": [
+            1,
+            2
+          ],
+          "hop_scores": {
+            "1": 1.3868062496185303,
+            "2": 1.8770581483840942
+          },
+          "retrieval_queries": [
+            "Which individual is implicated in both inflating the value of a Manhattan apartment to a figure not yet achieved in New York City's real estate history, according to 'Fortune', and is also accused of adjusting this apartment's valuation to compensate for a loss in another asset's worth, as reported by 'The Age'?",
+            "What is the value of the Manhattan apartment that Trump claimed was nearly three times its actual size and valued at $327 million, as reported by 'The Age'?"
+          ],
+          "rerank_rank": 5
+        },
+        {
+          "chunk_index": 4751,
+          "chunk_id": "doc_0530_chunk_0003",
+          "document_id": "doc_0530",
+          "title": "The $777 million surprise: Donald Trump is getting richer",
+          "url": "https://www.theage.com.au/business/companies/the-777-million-surprise-donald-trump-is-getting-richer-20231108-p5eicf.html?ref=rss&utm_medium=rss&utm_source=rss_business",
+          "source": "The Age",
+          "score": 2.041905403137207,
+          "reranker_score": -3.8006582260131836,
+          "retrieval_hops": [
+            1,
+            2
+          ],
+          "hop_scores": {
+            "1": 1.3742215633392334,
+            "2": 2.041905403137207
+          },
+          "retrieval_queries": [
+            "Which individual is implicated in both inflating the value of a Manhattan apartment to a figure not yet achieved in New York City's real estate history, according to 'Fortune', and is also accused of adjusting this apartment's valuation to compensate for a loss in another asset's worth, as reported by 'The Age'?",
+            "What is the value of the Manhattan apartment that Trump claimed was nearly three times its actual size and valued at $327 million, as reported by 'The Age'?"
+          ],
+          "rerank_rank": 6
+        },
+        {
+          "chunk_index": 4746,
+          "chunk_id": "doc_0529_chunk_0004",
+          "document_id": "doc_0529",
+          "title": "Donald Trump defrauded banks with 'fantasy' to build his real estate empire, judge rules in a major repudiation against the former president",
+          "url": "https://fortune.com/2023/09/26/donald-trump-fraud-banks-insurers-real-estate-judge-new-york/",
+          "source": "Fortune",
+          "score": 1.5242327451705933,
+          "reranker_score": -4.228391647338867,
+          "retrieval_hops": [
+            1,
+            2
+          ],
+          "hop_scores": {
+            "1": 1.4560303688049316,
+            "2": 1.5242327451705933
+          },
+          "retrieval_queries": [
+            "Which individual is implicated in both inflating the value of a Manhattan apartment to a figure not yet achieved in New York City's real estate history, according to 'Fortune', and is also accused of adjusting this apartment's valuation to compensate for a loss in another asset's worth, as reported by 'The Age'?",
+            "What is the value of the Manhattan apartment that Trump claimed was nearly three times its actual size and valued at $327 million, as reported by 'The Age'?"
+          ],
+          "rerank_rank": 7
+        },
+        {
+          "chunk_index": 4749,
+          "chunk_id": "doc_0530_chunk_0001",
+          "document_id": "doc_0530",
+          "title": "The $777 million surprise: Donald Trump is getting richer",
+          "url": "https://www.theage.com.au/business/companies/the-777-million-surprise-donald-trump-is-getting-richer-20231108-p5eicf.html?ref=rss&utm_medium=rss&utm_source=rss_business",
+          "source": "The Age",
+          "score": 1.8335627317428589,
+          "reranker_score": -5.489243507385254,
+          "retrieval_hops": [
+            1,
+            2
+          ],
+          "hop_scores": {
+            "1": 1.3332757949829102,
+            "2": 1.8335627317428589
+          },
+          "retrieval_queries": [
+            "Which individual is implicated in both inflating the value of a Manhattan apartment to a figure not yet achieved in New York City's real estate history, according to 'Fortune', and is also accused of adjusting this apartment's valuation to compensate for a loss in another asset's worth, as reported by 'The Age'?",
+            "What is the value of the Manhattan apartment that Trump claimed was nearly three times its actual size and valued at $327 million, as reported by 'The Age'?"
+          ],
+          "rerank_rank": 8
+        }
+      ],
+      "faithfulness_hhem": {
+        "status": "scored",
+        "threshold": null,
+        "overall_score": 0.5186275839805603,
+        "claims": [
+          {
+            "claim": "Donald Trump",
+            "score": 0.5186275839805603,
+            "status": "scored",
+            "evidence_refs": [
+              {
+                "chunk_index": 4744,
+                "title": "Donald Trump defrauded banks with 'fantasy' to build his real estate empire, judge rules in a major repudiation against the former president",
+                "document_id": "doc_0529",
+                "url": "https://fortune.com/2023/09/26/donald-trump-fraud-banks-insurers-real-estate-judge-new-york/"
+              },
+              {
+                "chunk_index": 4753,
+                "title": "The $777 million surprise: Donald Trump is getting richer",
+                "document_id": "doc_0530",
+                "url": "https://www.theage.com.au/business/companies/the-777-million-surprise-donald-trump-is-getting-richer-20231108-p5eicf.html?ref=rss&utm_medium=rss&utm_source=rss_business"
+              },
+              {
+                "chunk_index": 4754,
+                "title": "The $777 million surprise: Donald Trump is getting richer",
+                "document_id": "doc_0530",
+                "url": "https://www.theage.com.au/business/companies/the-777-million-surprise-donald-trump-is-getting-richer-20231108-p5eicf.html?ref=rss&utm_medium=rss&utm_source=rss_business"
+              },
+              {
+                "chunk_index": 4752,
+                "title": "The $777 million surprise: Donald Trump is getting richer",
+                "document_id": "doc_0530",
+                "url": "https://www.theage.com.au/business/companies/the-777-million-surprise-donald-trump-is-getting-richer-20231108-p5eicf.html?ref=rss&utm_medium=rss&utm_source=rss_business"
+              },
+              {
+                "chunk_index": 4748,
+                "title": "The $777 million surprise: Donald Trump is getting richer",
+                "document_id": "doc_0530",
+                "url": "https://www.theage.com.au/business/companies/the-777-million-surprise-donald-trump-is-getting-richer-20231108-p5eicf.html?ref=rss&utm_medium=rss&utm_source=rss_business"
+              },
+              {
+                "chunk_index": 4751,
+                "title": "The $777 million surprise: Donald Trump is getting richer",
+                "document_id": "doc_0530",
+                "url": "https://www.theage.com.au/business/companies/the-777-million-surprise-donald-trump-is-getting-richer-20231108-p5eicf.html?ref=rss&utm_medium=rss&utm_source=rss_business"
+              },
+              {
+                "chunk_index": 4746,
+                "title": "Donald Trump defrauded banks with 'fantasy' to build his real estate empire, judge rules in a major repudiation against the former president",
+                "document_id": "doc_0529",
+                "url": "https://fortune.com/2023/09/26/donald-trump-fraud-banks-insurers-real-estate-judge-new-york/"
+              },
+              {
+                "chunk_index": 4749,
+                "title": "The $777 million surprise: Donald Trump is getting richer",
+                "document_id": "doc_0530",
+                "url": "https://www.theage.com.au/business/companies/the-777-million-surprise-donald-trump-is-getting-richer-20231108-p5eicf.html?ref=rss&utm_medium=rss&utm_source=rss_business"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_number": 3,
+      "question_id": "q_0002",
+      "question_type": "inference_query",
+      "question": "Who is the figure associated with generative AI technology whose departure from OpenAI was considered shocking according to Fortune, and is also the subject of a prevailing theory suggesting a lack of full truthfulness with the board as reported by TechCrunch?",
+      "reference_answer": "Sam Altman",
+      "generated_answer": "Sam Altman",
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval_strategy": "two_hop_contriever_query_reformulation_then_minilm_reranking",
+      "hop1_candidate_count": 10,
+      "hop2_candidate_count": 15,
+      "merged_unique_candidate_count": 24,
+      "reformulated_query": "What is the prevailing theory suggesting a lack of full truthfulness with the board, as reported by TechCrunch, and what is the evidence supporting this theory?",
+      "retrieval_rounds": [
+        {
+          "hop": 1,
+          "query": "Who is the figure associated with generative AI technology whose departure from OpenAI was considered shocking according to Fortune, and is also the subject of a prevailing theory suggesting a lack of full truthfulness with the board as reported by TechCrunch?",
+          "retrieved_chunk_indices": [
+            3187,
+            4589,
+            3184,
+            483,
+            4590,
+            3185,
+            3186,
+            211,
+            3194,
+            210
+          ],
+          "new_unique_chunks": 10
+        },
+        {
+          "hop": 2,
+          "query": "What is the prevailing theory suggesting a lack of full truthfulness with the board, as reported by TechCrunch, and what is the evidence supporting this theory?",
+          "retrieved_chunk_indices": [
+            3189,
+            3195,
+            2739,
+            1060,
+            3190,
+            1174,
+            3196,
+            2742,
+            2741,
+            206,
+            3194,
+            3192,
+            3191,
+            5016,
+            185
+          ],
+          "new_unique_chunks": 14
+        }
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_index": 3187,
+          "chunk_id": "doc_0332_chunk_0004",
+          "document_id": "doc_0332",
+          "title": "OpenAI's ex-chairman accuses board of going rogue in firing Altman: 'Sam and I are shocked and saddened by what the board did'",
+          "url": "https://fortune.com/2023/11/18/how-did-openai-fire-sam-altman-greg-brockman-rogue-board/",
+          "source": "Fortune",
+          "score": 1.8341870307922363,
+          "reranker_score": 3.831838369369507,
+          "retrieval_hops": [
+            1
+          ],
+          "hop_scores": {
+            "1": 1.8341870307922363
+          },
+          "retrieval_queries": [
+            "Who is the figure associated with generative AI technology whose departure from OpenAI was considered shocking according to Fortune, and is also the subject of a prevailing theory suggesting a lack of full truthfulness with the board as reported by TechCrunch?"
+          ],
+          "rerank_rank": 1
+        },
+        {
+          "chunk_index": 483,
+          "chunk_id": "doc_0054_chunk_0000",
+          "document_id": "doc_0054",
+          "title": "How the OpenAI fiasco could bolster Meta and the ‘open AI’ movement",
+          "url": "https://techcrunch.com/2023/11/21/how-the-openai-fiasco-could-bolster-meta-and-the-open-ai-movement/",
+          "source": "TechCrunch",
+          "score": 1.8028333187103271,
+          "reranker_score": 3.8008551597595215,
+          "retrieval_hops": [
+            1
+          ],
+          "hop_scores": {
+            "1": 1.8028333187103271
+          },
+          "retrieval_queries": [
+            "Who is the figure associated with generative AI technology whose departure from OpenAI was considered shocking according to Fortune, and is also the subject of a prevailing theory suggesting a lack of full truthfulness with the board as reported by TechCrunch?"
+          ],
+          "rerank_rank": 2
+        },
+        {
+          "chunk_index": 3184,
+          "chunk_id": "doc_0332_chunk_0001",
+          "document_id": "doc_0332",
+          "title": "OpenAI's ex-chairman accuses board of going rogue in firing Altman: 'Sam and I are shocked and saddened by what the board did'",
+          "url": "https://fortune.com/2023/11/18/how-did-openai-fire-sam-altman-greg-brockman-rogue-board/",
+          "source": "Fortune",
+          "score": 1.8124264478683472,
+          "reranker_score": 3.0781021118164062,
+          "retrieval_hops": [
+            1
+          ],
+          "hop_scores": {
+            "1": 1.8124264478683472
+          },
+          "retrieval_queries": [
+            "Who is the figure associated with generative AI technology whose departure from OpenAI was considered shocking according to Fortune, and is also the subject of a prevailing theory suggesting a lack of full truthfulness with the board as reported by TechCrunch?"
+          ],
+          "rerank_rank": 3
+        },
+        {
+          "chunk_index": 4589,
+          "chunk_id": "doc_0516_chunk_0000",
+          "document_id": "doc_0516",
+          "title": "Sam Altman ousted as OpenAI’s CEO",
+          "url": "https://techcrunch.com/2023/11/17/sam-altman-is-out-as-openais-ceo/",
+          "source": "TechCrunch",
+          "score": 1.8260512351989746,
+          "reranker_score": 2.65987491607666,
+          "retrieval_hops": [
+            1
+          ],
+          "hop_scores": {
+            "1": 1.8260512351989746
+          },
+          "retrieval_queries": [
+            "Who is the figure associated with generative AI technology whose departure from OpenAI was considered shocking according to Fortune, and is also the subject of a prevailing theory suggesting a lack of full truthfulness with the board as reported by TechCrunch?"
+          ],
+          "rerank_rank": 4
+        },
+        {
+          "chunk_index": 3189,
+          "chunk_id": "doc_0333_chunk_0000",
+          "document_id": "doc_0333",
+          "title": "WTF is going on at OpenAI? We have theories",
+          "url": "https://techcrunch.com/2023/11/17/wtf-is-going-on-at-openai-sam-altman-fired/",
+          "source": "TechCrunch",
+          "score": 1.4308456182479858,
+          "reranker_score": 2.0372066497802734,
+          "retrieval_hops": [
+            2
+          ],
+          "hop_scores": {
+            "2": 1.4308456182479858
+          },
+          "retrieval_queries": [
+            "What is the prevailing theory suggesting a lack of full truthfulness with the board, as reported by TechCrunch, and what is the evidence supporting this theory?"
+          ],
+          "rerank_rank": 5
+        },
+        {
+          "chunk_index": 3185,
+          "chunk_id": "doc_0332_chunk_0002",
+          "document_id": "doc_0332",
+          "title": "OpenAI's ex-chairman accuses board of going rogue in firing Altman: 'Sam and I are shocked and saddened by what the board did'",
+          "url": "https://fortune.com/2023/11/18/how-did-openai-fire-sam-altman-greg-brockman-rogue-board/",
+          "source": "Fortune",
+          "score": 1.7059382200241089,
+          "reranker_score": 1.4654253721237183,
+          "retrieval_hops": [
+            1
+          ],
+          "hop_scores": {
+            "1": 1.7059382200241089
+          },
+          "retrieval_queries": [
+            "Who is the figure associated with generative AI technology whose departure from OpenAI was considered shocking according to Fortune, and is also the subject of a prevailing theory suggesting a lack of full truthfulness with the board as reported by TechCrunch?"
+          ],
+          "rerank_rank": 6
+        },
+        {
+          "chunk_index": 211,
+          "chunk_id": "doc_0027_chunk_0016",
+          "document_id": "doc_0027",
+          "title": "How ego and fear fuelled the rise of artificial intelligence",
+          "url": "https://www.theage.com.au/business/entrepreneurship/how-ego-and-fear-fuelled-the-rise-of-artificial-intelligence-20231205-p5ep7j.html?ref=rss&utm_medium=rss&utm_source=rss_business",
+          "source": "The Age",
+          "score": 1.7022483348846436,
+          "reranker_score": 0.3599238991737366,
+          "retrieval_hops": [
+            1
+          ],
+          "hop_scores": {
+            "1": 1.7022483348846436
+          },
+          "retrieval_queries": [
+            "Who is the figure associated with generative AI technology whose departure from OpenAI was considered shocking according to Fortune, and is also the subject of a prevailing theory suggesting a lack of full truthfulness with the board as reported by TechCrunch?"
+          ],
+          "rerank_rank": 7
+        },
+        {
+          "chunk_index": 3186,
+          "chunk_id": "doc_0332_chunk_0003",
+          "document_id": "doc_0332",
+          "title": "OpenAI's ex-chairman accuses board of going rogue in firing Altman: 'Sam and I are shocked and saddened by what the board did'",
+          "url": "https://fortune.com/2023/11/18/how-did-openai-fire-sam-altman-greg-brockman-rogue-board/",
+          "source": "Fortune",
+          "score": 1.7040352821350098,
+          "reranker_score": -0.27038586139678955,
+          "retrieval_hops": [
+            1
+          ],
+          "hop_scores": {
+            "1": 1.7040352821350098
+          },
+          "retrieval_queries": [
+            "Who is the figure associated with generative AI technology whose departure from OpenAI was considered shocking according to Fortune, and is also the subject of a prevailing theory suggesting a lack of full truthfulness with the board as reported by TechCrunch?"
+          ],
+          "rerank_rank": 8
+        }
+      ],
+      "faithfulness_hhem": {
+        "status": "scored",
+        "threshold": null,
+        "overall_score": 0.8036559224128723,
+        "claims": [
+          {
+            "claim": "Sam Altman",
+            "score": 0.8036559224128723,
+            "status": "scored",
+            "evidence_refs": [
+              {
+                "chunk_index": 3187,
+                "title": "OpenAI's ex-chairman accuses board of going rogue in firing Altman: 'Sam and I are shocked and saddened by what the board did'",
+                "document_id": "doc_0332",
+                "url": "https://fortune.com/2023/11/18/how-did-openai-fire-sam-altman-greg-brockman-rogue-board/"
+              },
+              {
+                "chunk_index": 483,
+                "title": "How the OpenAI fiasco could bolster Meta and the ‘open AI’ movement",
+                "document_id": "doc_0054",
+                "url": "https://techcrunch.com/2023/11/21/how-the-openai-fiasco-could-bolster-meta-and-the-open-ai-movement/"
+              },
+              {
+                "chunk_index": 3184,
+                "title": "OpenAI's ex-chairman accuses board of going rogue in firing Altman: 'Sam and I are shocked and saddened by what the board did'",
+                "document_id": "doc_0332",
+                "url": "https://fortune.com/2023/11/18/how-did-openai-fire-sam-altman-greg-brockman-rogue-board/"
+              },
+              {
+                "chunk_index": 4589,
+                "title": "Sam Altman ousted as OpenAI’s CEO",
+                "document_id": "doc_0516",
+                "url": "https://techcrunch.com/2023/11/17/sam-altman-is-out-as-openais-ceo/"
+              },
+              {
+                "chunk_index": 3189,
+                "title": "WTF is going on at OpenAI? We have theories",
+                "document_id": "doc_0333",
+                "url": "https://techcrunch.com/2023/11/17/wtf-is-going-on-at-openai-sam-altman-fired/"
+              },
+              {
+                "chunk_index": 3185,
+                "title": "OpenAI's ex-chairman accuses board of going rogue in firing Altman: 'Sam and I are shocked and saddened by what the board did'",
+                "document_id": "doc_0332",
+                "url": "https://fortune.com/2023/11/18/how-did-openai-fire-sam-altman-greg-brockman-rogue-board/"
+              },
+              {
+                "chunk_index": 211,
+                "title": "How ego and fear fuelled the rise of artificial intelligence",
+                "document_id": "doc_0027",
+                "url": "https://www.theage.com.au/business/entrepreneurship/how-ego-and-fear-fuelled-the-rise-of-artificial-intelligence-20231205-p5ep7j.html?ref=rss&utm_medium=rss&utm_source=rss_business"
+              },
+              {
+                "chunk_index": 3186,
+                "title": "OpenAI's ex-chairman accuses board of going rogue in firing Altman: 'Sam and I are shocked and saddened by what the board did'",
+                "document_id": "doc_0332",
+                "url": "https://fortune.com/2023/11/18/how-did-openai-fire-sam-altman-greg-brockman-rogue-board/"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_number": 4,
+      "question_id": "q_0003",
+      "question_type": "comparison_query",
+      "question": "Do the TechCrunch article on software companies and the Hacker News article on The Epoch Times both report an increase in revenue related to payment and subscription models, respectively?",
+      "reference_answer": "Yes",
+      "generated_answer": "Yes",
+      "exact_match": 1,
+      "answer_f1": 1.0,
+      "retrieval_strategy": "two_hop_contriever_query_reformulation_then_minilm_reranking",
+      "hop1_candidate_count": 10,
+      "hop2_candidate_count": 15,
+      "merged_unique_candidate_count": 16,
+      "reformulated_query": "Do the TechCrunch article on software companies and the Epoch Times article on The Epoch Times both report an increase in revenue related to payment and subscription models, respectively, and what are the key similarities and differences between the two articles?",
+      "retrieval_rounds": [
+        {
+          "hop": 1,
+          "query": "Do the TechCrunch article on software companies and the Hacker News article on The Epoch Times both report an increase in revenue related to payment and subscription models, respectively?",
+          "retrieved_chunk_indices": [
+            740,
+            745,
+            757,
+            746,
+            741,
+            4577,
+            742,
+            761,
+            1931,
+            1169
+          ],
+          "new_unique_chunks": 10
+        },
+        {
+          "hop": 2,
+          "query": "Do the TechCrunch article on software companies and the Epoch Times article on The Epoch Times both report an increase in revenue related to payment and subscription models, respectively, and what are the key similarities and differences between the two articles?",
+          "retrieved_chunk_indices": [
+            757,
+            761,
+            760,
+            750,
+            759,
+            740,
+            752,
+            758,
+            745,
+            741,
+            746,
+            4577,
+            1931,
+            5471,
+            742
+          ],
+          "new_unique_chunks": 6
+        }
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_index": 757,
+          "chunk_id": "doc_0076_chunk_0007",
+          "document_id": "doc_0076",
+          "title": "How the conspiracy-fueled Epoch Times went mainstream and made millions",
+          "url": "https://www.nbcnews.com/news/us-news/epoch-times-falun-gong-growth-rcna111373",
+          "source": "Hacker News",
+          "score": 1.561324119567871,
+          "reranker_score": -2.4155783653259277,
+          "retrieval_hops": [
+            1,
+            2
+          ],
+          "hop_scores": {
+            "1": 1.4333622455596924,
+            "2": 1.561324119567871
+          },
+          "retrieval_queries": [
+            "Do the TechCrunch article on software companies and the Hacker News article on The Epoch Times both report an increase in revenue related to payment and subscription models, respectively?",
+            "Do the TechCrunch article on software companies and the Epoch Times article on The Epoch Times both report an increase in revenue related to payment and subscription models, respectively, and what are the key similarities and differences between the two articles?"
+          ],
+          "rerank_rank": 1
+        },
+        {
+          "chunk_index": 760,
+          "chunk_id": "doc_0076_chunk_0010",
+          "document_id": "doc_0076",
+          "title": "How the conspiracy-fueled Epoch Times went mainstream and made millions",
+          "url": "https://www.nbcnews.com/news/us-news/epoch-times-falun-gong-growth-rcna111373",
+          "source": "Hacker News",
+          "score": 1.497581124305725,
+          "reranker_score": -2.6107611656188965,
+          "retrieval_hops": [
+            2
+          ],
+          "hop_scores": {
+            "2": 1.497581124305725
+          },
+          "retrieval_queries": [
+            "Do the TechCrunch article on software companies and the Epoch Times article on The Epoch Times both report an increase in revenue related to payment and subscription models, respectively, and what are the key similarities and differences between the two articles?"
+          ],
+          "rerank_rank": 2
+        },
+        {
+          "chunk_index": 759,
+          "chunk_id": "doc_0076_chunk_0009",
+          "document_id": "doc_0076",
+          "title": "How the conspiracy-fueled Epoch Times went mainstream and made millions",
+          "url": "https://www.nbcnews.com/news/us-news/epoch-times-falun-gong-growth-rcna111373",
+          "source": "Hacker News",
+          "score": 1.4398396015167236,
+          "reranker_score": -2.7962470054626465,
+          "retrieval_hops": [
+            2
+          ],
+          "hop_scores": {
+            "2": 1.4398396015167236
+          },
+          "retrieval_queries": [
+            "Do the TechCrunch article on software companies and the Epoch Times article on The Epoch Times both report an increase in revenue related to payment and subscription models, respectively, and what are the key similarities and differences between the two articles?"
+          ],
+          "rerank_rank": 3
+        },
+        {
+          "chunk_index": 761,
+          "chunk_id": "doc_0076_chunk_0011",
+          "document_id": "doc_0076",
+          "title": "How the conspiracy-fueled Epoch Times went mainstream and made millions",
+          "url": "https://www.nbcnews.com/news/us-news/epoch-times-falun-gong-growth-rcna111373",
+          "source": "Hacker News",
+          "score": 1.5186529159545898,
+          "reranker_score": -3.201315402984619,
+          "retrieval_hops": [
+            1,
+            2
+          ],
+          "hop_scores": {
+            "1": 1.3815523386001587,
+            "2": 1.5186529159545898
+          },
+          "retrieval_queries": [
+            "Do the TechCrunch article on software companies and the Hacker News article on The Epoch Times both report an increase in revenue related to payment and subscription models, respectively?",
+            "Do the TechCrunch article on software companies and the Epoch Times article on The Epoch Times both report an increase in revenue related to payment and subscription models, respectively, and what are the key similarities and differences between the two articles?"
+          ],
+          "rerank_rank": 4
+        },
+        {
+          "chunk_index": 741,
+          "chunk_id": "doc_0075_chunk_0001",
+          "document_id": "doc_0075",
+          "title": "Here’s how Rainforest, a budding Stripe rival, aims to win over software companies",
+          "url": "https://techcrunch.com/2023/10/08/heres-how-rainforest-an-atlanta-fintech-startup-and-stripe-rival-aims-to-win-over-software-companies/",
+          "source": "TechCrunch",
+          "score": 1.405453085899353,
+          "reranker_score": -3.7211833000183105,
+          "retrieval_hops": [
+            1,
+            2
+          ],
+          "hop_scores": {
+            "1": 1.405453085899353,
+            "2": 1.3929803371429443
+          },
+          "retrieval_queries": [
+            "Do the TechCrunch article on software companies and the Hacker News article on The Epoch Times both report an increase in revenue related to payment and subscription models, respectively?",
+            "Do the TechCrunch article on software companies and the Epoch Times article on The Epoch Times both report an increase in revenue related to payment and subscription models, respectively, and what are the key similarities and differences between the two articles?"
+          ],
+          "rerank_rank": 5
+        },
+        {
+          "chunk_index": 750,
+          "chunk_id": "doc_0076_chunk_0000",
+          "document_id": "doc_0076",
+          "title": "How the conspiracy-fueled Epoch Times went mainstream and made millions",
+          "url": "https://www.nbcnews.com/news/us-news/epoch-times-falun-gong-growth-rcna111373",
+          "source": "Hacker News",
+          "score": 1.4685218334197998,
+          "reranker_score": -3.9795143604278564,
+          "retrieval_hops": [
+            2
+          ],
+          "hop_scores": {
+            "2": 1.4685218334197998
+          },
+          "retrieval_queries": [
+            "Do the TechCrunch article on software companies and the Epoch Times article on The Epoch Times both report an increase in revenue related to payment and subscription models, respectively, and what are the key similarities and differences between the two articles?"
+          ],
+          "rerank_rank": 6
+        },
+        {
+          "chunk_index": 758,
+          "chunk_id": "doc_0076_chunk_0008",
+          "document_id": "doc_0076",
+          "title": "How the conspiracy-fueled Epoch Times went mainstream and made millions",
+          "url": "https://www.nbcnews.com/news/us-news/epoch-times-falun-gong-growth-rcna111373",
+          "source": "Hacker News",
+          "score": 1.4010379314422607,
+          "reranker_score": -4.376887798309326,
+          "retrieval_hops": [
+            2
+          ],
+          "hop_scores": {
+            "2": 1.4010379314422607
+          },
+          "retrieval_queries": [
+            "Do the TechCrunch article on software companies and the Epoch Times article on The Epoch Times both report an increase in revenue related to payment and subscription models, respectively, and what are the key similarities and differences between the two articles?"
+          ],
+          "rerank_rank": 7
+        },
+        {
+          "chunk_index": 745,
+          "chunk_id": "doc_0075_chunk_0005",
+          "document_id": "doc_0075",
+          "title": "Here’s how Rainforest, a budding Stripe rival, aims to win over software companies",
+          "url": "https://techcrunch.com/2023/10/08/heres-how-rainforest-an-atlanta-fintech-startup-and-stripe-rival-aims-to-win-over-software-companies/",
+          "source": "TechCrunch",
+          "score": 1.4508252143859863,
+          "reranker_score": -5.016810417175293,
+          "retrieval_hops": [
+            1,
+            2
+          ],
+          "hop_scores": {
+            "1": 1.4508252143859863,
+            "2": 1.3976845741271973
+          },
+          "retrieval_queries": [
+            "Do the TechCrunch article on software companies and the Hacker News article on The Epoch Times both report an increase in revenue related to payment and subscription models, respectively?",
+            "Do the TechCrunch article on software companies and the Epoch Times article on The Epoch Times both report an increase in revenue related to payment and subscription models, respectively, and what are the key similarities and differences between the two articles?"
+          ],
+          "rerank_rank": 8
+        }
+      ],
+      "faithfulness_hhem": {
+        "status": "scored",
+        "threshold": null,
+        "overall_score": 0.2903512716293335,
+        "claims": [
+          {
+            "claim": "Yes",
+            "score": 0.2903512716293335,
+            "status": "scored",
+            "evidence_refs": [
+              {
+                "chunk_index": 757,
+                "title": "How the conspiracy-fueled Epoch Times went mainstream and made millions",
+                "document_id": "doc_0076",
+                "url": "https://www.nbcnews.com/news/us-news/epoch-times-falun-gong-growth-rcna111373"
+              },
+              {
+                "chunk_index": 760,
+                "title": "How the conspiracy-fueled Epoch Times went mainstream and made millions",
+                "document_id": "doc_0076",
+                "url": "https://www.nbcnews.com/news/us-news/epoch-times-falun-gong-growth-rcna111373"
+              },
+              {
+                "chunk_index": 759,
+                "title": "How the conspiracy-fueled Epoch Times went mainstream and made millions",
+                "document_id": "doc_0076",
+                "url": "https://www.nbcnews.com/news/us-news/epoch-times-falun-gong-growth-rcna111373"
+              },
+              {
+                "chunk_index": 761,
+                "title": "How the conspiracy-fueled Epoch Times went mainstream and made millions",
+                "document_id": "doc_0076",
+                "url": "https://www.nbcnews.com/news/us-news/epoch-times-falun-gong-growth-rcna111373"
+              },
+              {
+                "chunk_index": 741,
+                "title": "Here’s how Rainforest, a budding Stripe rival, aims to win over software companies",
+                "document_id": "doc_0075",
+                "url": "https://techcrunch.com/2023/10/08/heres-how-rainforest-an-atlanta-fintech-startup-and-stripe-rival-aims-to-win-over-software-companies/"
+              },
+              {
+                "chunk_index": 750,
+                "title": "How the conspiracy-fueled Epoch Times went mainstream and made millions",
+                "document_id": "doc_0076",
+                "url": "https://www.nbcnews.com/news/us-news/epoch-times-falun-gong-growth-rcna111373"
+              },
+              {
+                "chunk_index": 758,
+                "title": "How the conspiracy-fueled Epoch Times went mainstream and made millions",
+                "document_id": "doc_0076",
+                "url": "https://www.nbcnews.com/news/us-news/epoch-times-falun-gong-growth-rcna111373"
+              },
+              {
+                "chunk_index": 745,
+                "title": "Here’s how Rainforest, a budding Stripe rival, aims to win over software companies",
+                "document_id": "doc_0075",
+                "url": "https://techcrunch.com/2023/10/08/heres-how-rainforest-an-atlanta-fintech-startup-and-stripe-rival-aims-to-win-over-software-companies/"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_number": 5,
+      "question_id": "q_0004",
+      "question_type": "inference_query",
+      "question": "Which online betting platform provides a welcome bonus of up to $1000 in bonus bets for new customers' first losses, runs NBA betting promotions, and is anticipated to extend the same sign-up offer to new users in Vermont, as reported by both CBSSports.com and Sporting News?",
+      "reference_answer": "Caesars Sportsbook",
+      "generated_answer": "BetMGM",
+      "exact_match": 0,
+      "answer_f1": 0.0,
+      "retrieval_strategy": "two_hop_contriever_query_reformulation_then_minilm_reranking",
+      "hop1_candidate_count": 10,
+      "hop2_candidate_count": 15,
+      "merged_unique_candidate_count": 18,
+      "reformulated_query": "Which online betting platform provides a welcome bonus of up to $1000 in bonus bets for new customers' first losses, runs NBA betting promotions, and is anticipated to extend the same sign-up offer to new users in Vermont, as reported by both CBSSports.com and Sporting News? What is the specific welcome offer and bonus details for new users in Vermont?",
+      "retrieval_rounds": [
+        {
+          "hop": 1,
+          "query": "Which online betting platform provides a welcome bonus of up to $1000 in bonus bets for new customers' first losses, runs NBA betting promotions, and is anticipated to extend the same sign-up offer to new users in Vermont, as reported by both CBSSports.com and Sporting News?",
+          "retrieved_chunk_indices": [
+            722,
+            716,
+            714,
+            715,
+            3452,
+            712,
+            3451,
+            713,
+            721,
+            717
+          ],
+          "new_unique_chunks": 10
+        },
+        {
+          "hop": 2,
+          "query": "Which online betting platform provides a welcome bonus of up to $1000 in bonus bets for new customers' first losses, runs NBA betting promotions, and is anticipated to extend the same sign-up offer to new users in Vermont, as reported by both CBSSports.com and Sporting News? What is the specific welcome offer and bonus details for new users in Vermont?",
+          "retrieved_chunk_indices": [
+            716,
+            715,
+            722,
+            714,
+            713,
+            712,
+            721,
+            711,
+            709,
+            718,
+            723,
+            710,
+            720,
+            708,
+            719
+          ],
+          "new_unique_chunks": 8
+        }
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_index": 716,
+          "chunk_id": "doc_0072_chunk_0008",
+          "document_id": "doc_0072",
+          "title": "Vermont Sportsbook Promos and Sports Betting Launch News",
+          "url": "https://www.sportingnews.com/us/betting/news/vermont-sportsbook-promos/b4779ea9b7172cc57a201b0f",
+          "source": "Sporting News",
+          "score": 2.169952869415283,
+          "reranker_score": 3.6315770149230957,
+          "retrieval_hops": [
+            1,
+            2
+          ],
+          "hop_scores": {
+            "1": 2.0072999000549316,
+            "2": 2.169952869415283
+          },
+          "retrieval_queries": [
+            "Which online betting platform provides a welcome bonus of up to $1000 in bonus bets for new customers' first losses, runs NBA betting promotions, and is anticipated to extend the same sign-up offer to new users in Vermont, as reported by both CBSSports.com and Sporting News?",
+            "Which online betting platform provides a welcome bonus of up to $1000 in bonus bets for new customers' first losses, runs NBA betting promotions, and is anticipated to extend the same sign-up offer to new users in Vermont, as reported by both CBSSports.com and Sporting News? What is the specific welcome offer and bonus details for new users in Vermont?"
+          ],
+          "rerank_rank": 1
+        },
+        {
+          "chunk_index": 712,
+          "chunk_id": "doc_0072_chunk_0004",
+          "document_id": "doc_0072",
+          "title": "Vermont Sportsbook Promos and Sports Betting Launch News",
+          "url": "https://www.sportingnews.com/us/betting/news/vermont-sportsbook-promos/b4779ea9b7172cc57a201b0f",
+          "source": "Sporting News",
+          "score": 2.0976920127868652,
+          "reranker_score": 2.97371244430542,
+          "retrieval_hops": [
+            1,
+            2
+          ],
+          "hop_scores": {
+            "1": 1.9631093740463257,
+            "2": 2.0976920127868652
+          },
+          "retrieval_queries": [
+            "Which online betting platform provides a welcome bonus of up to $1000 in bonus bets for new customers' first losses, runs NBA betting promotions, and is anticipated to extend the same sign-up offer to new users in Vermont, as reported by both CBSSports.com and Sporting News?",
+            "Which online betting platform provides a welcome bonus of up to $1000 in bonus bets for new customers' first losses, runs NBA betting promotions, and is anticipated to extend the same sign-up offer to new users in Vermont, as reported by both CBSSports.com and Sporting News? What is the specific welcome offer and bonus details for new users in Vermont?"
+          ],
+          "rerank_rank": 2
+        },
+        {
+          "chunk_index": 722,
+          "chunk_id": "doc_0072_chunk_0014",
+          "document_id": "doc_0072",
+          "title": "Vermont Sportsbook Promos and Sports Betting Launch News",
+          "url": "https://www.sportingnews.com/us/betting/news/vermont-sportsbook-promos/b4779ea9b7172cc57a201b0f",
+          "source": "Sporting News",
+          "score": 2.1250429153442383,
+          "reranker_score": 2.709221124649048,
+          "retrieval_hops": [
+            1,
+            2
+          ],
+          "hop_scores": {
+            "1": 2.0084691047668457,
+            "2": 2.1250429153442383
+          },
+          "retrieval_queries": [
+            "Which online betting platform provides a welcome bonus of up to $1000 in bonus bets for new customers' first losses, runs NBA betting promotions, and is anticipated to extend the same sign-up offer to new users in Vermont, as reported by both CBSSports.com and Sporting News?",
+            "Which online betting platform provides a welcome bonus of up to $1000 in bonus bets for new customers' first losses, runs NBA betting promotions, and is anticipated to extend the same sign-up offer to new users in Vermont, as reported by both CBSSports.com and Sporting News? What is the specific welcome offer and bonus details for new users in Vermont?"
+          ],
+          "rerank_rank": 3
+        },
+        {
+          "chunk_index": 713,
+          "chunk_id": "doc_0072_chunk_0005",
+          "document_id": "doc_0072",
+          "title": "Vermont Sportsbook Promos and Sports Betting Launch News",
+          "url": "https://www.sportingnews.com/us/betting/news/vermont-sportsbook-promos/b4779ea9b7172cc57a201b0f",
+          "source": "Sporting News",
+          "score": 2.103005886077881,
+          "reranker_score": 2.646878957748413,
+          "retrieval_hops": [
+            1,
+            2
+          ],
+          "hop_scores": {
+            "1": 1.9580700397491455,
+            "2": 2.103005886077881
+          },
+          "retrieval_queries": [
+            "Which online betting platform provides a welcome bonus of up to $1000 in bonus bets for new customers' first losses, runs NBA betting promotions, and is anticipated to extend the same sign-up offer to new users in Vermont, as reported by both CBSSports.com and Sporting News?",
+            "Which online betting platform provides a welcome bonus of up to $1000 in bonus bets for new customers' first losses, runs NBA betting promotions, and is anticipated to extend the same sign-up offer to new users in Vermont, as reported by both CBSSports.com and Sporting News? What is the specific welcome offer and bonus details for new users in Vermont?"
+          ],
+          "rerank_rank": 4
+        },
+        {
+          "chunk_index": 711,
+          "chunk_id": "doc_0072_chunk_0003",
+          "document_id": "doc_0072",
+          "title": "Vermont Sportsbook Promos and Sports Betting Launch News",
+          "url": "https://www.sportingnews.com/us/betting/news/vermont-sportsbook-promos/b4779ea9b7172cc57a201b0f",
+          "source": "Sporting News",
+          "score": 2.0777907371520996,
+          "reranker_score": 2.572746753692627,
+          "retrieval_hops": [
+            2
+          ],
+          "hop_scores": {
+            "2": 2.0777907371520996
+          },
+          "retrieval_queries": [
+            "Which online betting platform provides a welcome bonus of up to $1000 in bonus bets for new customers' first losses, runs NBA betting promotions, and is anticipated to extend the same sign-up offer to new users in Vermont, as reported by both CBSSports.com and Sporting News? What is the specific welcome offer and bonus details for new users in Vermont?"
+          ],
+          "rerank_rank": 5
+        },
+        {
+          "chunk_index": 718,
+          "chunk_id": "doc_0072_chunk_0010",
+          "document_id": "doc_0072",
+          "title": "Vermont Sportsbook Promos and Sports Betting Launch News",
+          "url": "https://www.sportingnews.com/us/betting/news/vermont-sportsbook-promos/b4779ea9b7172cc57a201b0f",
+          "source": "Sporting News",
+          "score": 2.053865432739258,
+          "reranker_score": 2.449375867843628,
+          "retrieval_hops": [
+            2
+          ],
+          "hop_scores": {
+            "2": 2.053865432739258
+          },
+          "retrieval_queries": [
+            "Which online betting platform provides a welcome bonus of up to $1000 in bonus bets for new customers' first losses, runs NBA betting promotions, and is anticipated to extend the same sign-up offer to new users in Vermont, as reported by both CBSSports.com and Sporting News? What is the specific welcome offer and bonus details for new users in Vermont?"
+          ],
+          "rerank_rank": 6
+        },
+        {
+          "chunk_index": 708,
+          "chunk_id": "doc_0072_chunk_0000",
+          "document_id": "doc_0072",
+          "title": "Vermont Sportsbook Promos and Sports Betting Launch News",
+          "url": "https://www.sportingnews.com/us/betting/news/vermont-sportsbook-promos/b4779ea9b7172cc57a201b0f",
+          "source": "Sporting News",
+          "score": 2.0317206382751465,
+          "reranker_score": 2.311241626739502,
+          "retrieval_hops": [
+            2
+          ],
+          "hop_scores": {
+            "2": 2.0317206382751465
+          },
+          "retrieval_queries": [
+            "Which online betting platform provides a welcome bonus of up to $1000 in bonus bets for new customers' first losses, runs NBA betting promotions, and is anticipated to extend the same sign-up offer to new users in Vermont, as reported by both CBSSports.com and Sporting News? What is the specific welcome offer and bonus details for new users in Vermont?"
+          ],
+          "rerank_rank": 7
+        },
+        {
+          "chunk_index": 719,
+          "chunk_id": "doc_0072_chunk_0011",
+          "document_id": "doc_0072",
+          "title": "Vermont Sportsbook Promos and Sports Betting Launch News",
+          "url": "https://www.sportingnews.com/us/betting/news/vermont-sportsbook-promos/b4779ea9b7172cc57a201b0f",
+          "source": "Sporting News",
+          "score": 2.0151498317718506,
+          "reranker_score": 2.310560464859009,
+          "retrieval_hops": [
+            2
+          ],
+          "hop_scores": {
+            "2": 2.0151498317718506
+          },
+          "retrieval_queries": [
+            "Which online betting platform provides a welcome bonus of up to $1000 in bonus bets for new customers' first losses, runs NBA betting promotions, and is anticipated to extend the same sign-up offer to new users in Vermont, as reported by both CBSSports.com and Sporting News? What is the specific welcome offer and bonus details for new users in Vermont?"
+          ],
+          "rerank_rank": 8
+        }
+      ],
+      "faithfulness_hhem": {
+        "status": "scored",
+        "threshold": null,
+        "overall_score": 0.8959716558456421,
+        "claims": [
+          {
+            "claim": "BetMGM",
+            "score": 0.8959716558456421,
+            "status": "scored",
+            "evidence_refs": [
+              {
+                "chunk_index": 716,
+                "title": "Vermont Sportsbook Promos and Sports Betting Launch News",
+                "document_id": "doc_0072",
+                "url": "https://www.sportingnews.com/us/betting/news/vermont-sportsbook-promos/b4779ea9b7172cc57a201b0f"
+              },
+              {
+                "chunk_index": 712,
+                "title": "Vermont Sportsbook Promos and Sports Betting Launch News",
+                "document_id": "doc_0072",
+                "url": "https://www.sportingnews.com/us/betting/news/vermont-sportsbook-promos/b4779ea9b7172cc57a201b0f"
+              },
+              {
+                "chunk_index": 722,
+                "title": "Vermont Sportsbook Promos and Sports Betting Launch News",
+                "document_id": "doc_0072",
+                "url": "https://www.sportingnews.com/us/betting/news/vermont-sportsbook-promos/b4779ea9b7172cc57a201b0f"
+              },
+              {
+                "chunk_index": 713,
+                "title": "Vermont Sportsbook Promos and Sports Betting Launch News",
+                "document_id": "doc_0072",
+                "url": "https://www.sportingnews.com/us/betting/news/vermont-sportsbook-promos/b4779ea9b7172cc57a201b0f"
+              },
+              {
+                "chunk_index": 711,
+                "title": "Vermont Sportsbook Promos and Sports Betting Launch News",
+                "document_id": "doc_0072",
+                "url": "https://www.sportingnews.com/us/betting/news/vermont-sportsbook-promos/b4779ea9b7172cc57a201b0f"
+              },
+              {
+                "chunk_index": 718,
+                "title": "Vermont Sportsbook Promos and Sports Betting Launch News",
+                "document_id": "doc_0072",
+                "url": "https://www.sportingnews.com/us/betting/news/vermont-sportsbook-promos/b4779ea9b7172cc57a201b0f"
+              },
+              {
+                "chunk_index": 708,
+                "title": "Vermont Sportsbook Promos and Sports Betting Launch News",
+                "document_id": "doc_0072",
+                "url": "https://www.sportingnews.com/us/betting/news/vermont-sportsbook-promos/b4779ea9b7172cc57a201b0f"
+              },
+              {
+                "chunk_index": 719,
+                "title": "Vermont Sportsbook Promos and Sports Betting Launch News",
+                "document_id": "doc_0072",
+                "url": "https://www.sportingnews.com/us/betting/news/vermont-sportsbook-promos/b4779ea9b7172cc57a201b0f"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "faithfulness_hhem_summary": {
+    "model_id": "vectara/hallucination_evaluation_model",
+    "device": "mps",
+    "batch_size": 1,
+    "threshold": null,
+    "questions_scored": 5,
+    "claims_evaluated": 5,
+    "average_score": 0.6528642892837524
+  }
+}
