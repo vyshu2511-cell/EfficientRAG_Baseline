@@ -2,7 +2,7 @@ python run_direct_r10_prompt_v3.py \                                            
   --top-k 5 \
   --embed-batch-size 32 \
   --workers 2 \
-  --llm-model llama3.2:latest \
+  --llm-model llama3:8b \
   --num-context 4096 \
   --num-predict 64
 
@@ -44,3 +44,35 @@ python run_direct_r10_prompt_v3.py \
   --llm-model llama3:8b \
   --num-context 4096 \
   --num-predict 64
+
+./.venv/bin/python run_direct_r10_prompt_v3.py \
+  --num-questions 2556 \
+  --top-k 5 \
+  --rerank \
+  --candidate-k 15 \
+  --reranker-model cross-encoder/ms-marco-MiniLM-L-6-v2 \
+  --rerank-batch-size 8 \
+  --embed-batch-size 32 \
+  --workers 2 \
+  --llm-model llama3:8b \
+  --num-context 4096 \
+  --num-predict 64
+
+  RERANKED RETRIEVAL EVALUATION
+====================================
+Questions evaluated: 2556
+Exact matches: 1606
+Exact Match Accuracy: 62.83 %
+Average Answer F1: 0.6349
+Average Answer F1 (%): 63.49 %
+Results saved to: /Users/mansaganore/Desktop/EfficientRAG_Baseline/processed/direct_r8_reranked_c10_cross-encoder_ms-marco-MiniLM-L-6-v2_prompt_v3_llama3_8b_results_2556q.json
+
+====================================
+RERANKED RETRIEVAL EVALUATION
+====================================
+Questions evaluated: 2556
+Exact matches: 1612
+Exact Match Accuracy: 63.07 %
+Average Answer F1: 0.6375
+Average Answer F1 (%): 63.75 %
+Results saved to: /Users/mansaganore/Desktop/EfficientRAG_Baseline/processed/direct_r5_reranked_c15_cross-encoder_ms-marco-MiniLM-L-6-v2_prompt_v3_llama3_8b_results_2556q.json
